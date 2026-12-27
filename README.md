@@ -38,6 +38,7 @@ Configuration nginx pour le VPS `lasserre-consulting.fr`. Gère le reverse proxy
 | `3005` | legacode-front (Next.js) | legacode (`lasserre-consulting.fr/legacode`) | `127.0.0.1` |
 | `3006` | hub-web (Next.js) | hub (`hub.lasserre-consulting.fr`) | `127.0.0.1` |
 | `3007` | fil-sortileges-app (Next.js) | fil-et-sortileges (`lasserre-consulting.fr/fil-et-sortileges`) | `127.0.0.1` |
+| `3011` | histoires-a-emporter-app (Node) | histoires-a-emporter (`histoires.lasserre-consulting.fr`) | `127.0.0.1` |
 | `4200` | lasserre-consulting-site (frontend) | lasserre-consulting-site | `127.0.0.1` |
 | `4201` | mt-frontend | mission-tracker | `127.0.0.1` |
 | `4202` | carnetroute-frontend | carnetroute | `127.0.0.1` |
@@ -61,7 +62,7 @@ Configuration nginx pour le VPS `lasserre-consulting.fr`. Gère le reverse proxy
 | `9092` | Kafka | carnetroute | `127.0.0.1` |
 | `2181` | Zookeeper | carnetroute | `127.0.0.1` |
 
-> Prochain projet Node/Next.js : `3008`. Prochain backend Java : `8086`. Prochaine DB Postgres : `5438`. Prochaine infra : `8094`.
+> Prochain projet Node/Next.js : `3012`. Prochain backend Java : `8086`. Prochaine DB Postgres : `5438`. Prochaine infra : `8094`.
 
 ## Architecture de reverse proxy
 
@@ -131,6 +132,12 @@ Internet
 | `/_next/static/` | Proxy | `localhost:3006` | Assets Next.js, cache immutable 1 an |
 | `/` | Proxy | `localhost:3006` | Next.js standalone (Docker) |
 
+**histoires.lasserre-consulting.fr**
+
+| Path | Type | Destination | Notes |
+|---|---|---|---|
+| `/` | Proxy | `localhost:3011` | Node (Docker) — connexion et CSP gérées par l'application |
+
 ## Structure du repo
 
 ```
@@ -139,6 +146,7 @@ nginx-config/
 │   ├── lasserre-consulting     # Config principale HTTPS + projets sous-domaine
 │   ├── entrevia                # entrevia.dev — Next.js fullstack (port 3001)
 │   ├── hub                     # hub.lasserre-consulting.fr — hub perso Next.js (3006) + API Spring (8085)
+│   ├── histoires               # histoires.lasserre-consulting.fr — Histoires à emporter (port 3011)
 │   ├── knido                   # knido.fr — Next.js fullstack (port 3002)
 │   ├── default                 # Config par défaut nginx
 │   └── jenkins                 # Reverse proxy Jenkins
