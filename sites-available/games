@@ -4,6 +4,7 @@ server {
     listen [::]:80;
     server_name games.lasserre-consulting.fr;
     access_log off;
+    error_log /var/log/nginx/error.log emerg;
     return 301 https://$host$request_uri;
 }
 
@@ -16,6 +17,7 @@ server {
 
     # Les visites ne sont pas journalisées : aucune adresse de joueur gardée.
     access_log off;
+    error_log /var/log/nginx/error.log emerg;
 
     ssl_certificate     /etc/letsencrypt/live/games.lasserre-consulting.fr/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/games.lasserre-consulting.fr/privkey.pem;
