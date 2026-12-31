@@ -59,6 +59,7 @@ Configuration nginx pour le VPS `lasserre-consulting.fr`. Gère le reverse proxy
 | `8091` | Prometheus | carnetroute | `127.0.0.1` |
 | `8092` | Grafana | carnetroute | `127.0.0.1` |
 | `8093` | Loki | carnetroute | `127.0.0.1` |
+| `8787` | eclats (service systemd, hors Docker) | eclats-du-grimoire (`games.lasserre-consulting.fr/eclats`) | `127.0.0.1` |
 | `9092` | Kafka | carnetroute | `127.0.0.1` |
 | `2181` | Zookeeper | carnetroute | `127.0.0.1` |
 
@@ -147,6 +148,7 @@ nginx-config/
 │   ├── entrevia                # entrevia.dev — Next.js fullstack (port 3001)
 │   ├── hub                     # hub.lasserre-consulting.fr — hub perso Next.js (3006) + API Spring (8085)
 │   ├── histoires               # histoires.lasserre-consulting.fr — Histoires à emporter (port 3011)
+│   ├── games                   # games.lasserre-consulting.fr — serveurs de jeux : /eclats/ (port 8787)
 │   ├── knido                   # knido.fr — Next.js fullstack (port 3002)
 │   ├── default                 # Config par défaut nginx
 │   └── jenkins                 # Reverse proxy Jenkins
@@ -180,6 +182,7 @@ Domaines avec certificat Let's Encrypt :
 - `knido.fr` (existant)
 - `entrevia.dev` (a provisionner : `sudo certbot --nginx -d entrevia.dev -d www.entrevia.dev`)
 - `hub.lasserre-consulting.fr` (a provisionner : `sudo certbot --nginx -d hub.lasserre-consulting.fr` — penser à l'enregistrement DNS A/AAAA du sous-domaine vers le VPS)
+- `games.lasserre-consulting.fr` (existant, obtenu avec `sudo certbot certonly --nginx -d games.lasserre-consulting.fr`)
 
 Renouvellement automatique via certbot. Redirection HTTP → HTTPS systematique.
 
